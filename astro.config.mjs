@@ -2,9 +2,9 @@ import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import wikiLinks from './src/lib/remark-wiki-link.mjs';
 
-// TODO: 换成你自己的域名，RSS 里的绝对地址依赖它
+// RSS / canonical / OG 里的绝对地址都依赖这里
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://hongfei.ccwu.cc',
   markdown: {
     processor: unified({
       remarkPlugins: [wikiLinks],

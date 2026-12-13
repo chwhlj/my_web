@@ -86,11 +86,9 @@ tags: [git, tooling]
 3. 构建设置：Framework `Astro`，Build command `npm run build`，Output directory `dist`。
 4. 之后每次 `git push` 自动重新构建上线。
 
-**上线前必须改 `astro.config.mjs` 里的 `site`**，RSS 里的绝对地址依赖它：
+**域名已经配好**：`site` 是 `https://hongfei.ccwu.cc`，RSS、canonical、OG 的绝对地址都依赖它；换域名只需改 `astro.config.mjs` 一处。
 
-```js
-site: 'https://your-domain.com',
-```
+在 Cloudflare Pages 里绑定自定义域名：项目 → Custom domains → 填 `hongfei.ccwu.cc`，按提示在 DNS 里加一条 CNAME 指向 `<项目名>.pages.dev`，HTTPS 证书会自动签发。
 
 再顺手改一下 `src/site.ts` 里的标题、简介和导航。
 
