@@ -4,13 +4,23 @@ import { getLatest, formatDate } from '../lib/content';
 import { SITE } from '../site';
 
 const latest = await getLatest(6);
+
+// 卷首题跋：只写年月，不写到日，免得看起来像某篇文章的日期
+const CN = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+const cnDigits = (n: number) => String(n).split('').map((d) => CN[Number(d)]).join('');
+const [ly, lm] = SITE.launched.split('-').map(Number);
+const cnMonth = lm === 10 ? '十' : lm > 10 ? `十${CN[lm - 10]}` : CN[lm];
+const colophon = `${cnDigits(ly)}年${cnMonth}月`;
 ---
 
 <Base>
-  <section class="intro">
-    <h1>你好，我是 {SITE.author}。</h1>
-    <p>写点关于技术、工具和生活的记录。这里不追热点，只留想得清楚的东西。</p>
-    <p>博客按时间排，写完基本不改；笔记按主题排，会一直改。</p>
+  <section class="hero">
+    <p class="hero-colophon" aria-hidden="true">{colophon} 记</p>
+    <div class="intro">
+      <h1>你好，我是 {SITE.author}。</h1>
+      <p>写点关于技术、工具和生活的记录。这里不追热点，只留想得清楚的东西。</p>
+      <p>博客按时间排，写完基本不改；笔记按主题排，会一直改。</p>
+    </div>
   </section>
 
   <h2 class="section-title">最近更新</h2>
