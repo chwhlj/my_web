@@ -9,9 +9,9 @@ export default defineConfig({
     processor: unified({
       remarkPlugins: [wikiLinks],
     }),
-    // 代码块跟随站点主题：浅色用 github-light，深色用 github-dark
+    // 代码块跟随站点主题：浅色用 min-light（近乎单色，贴水墨），深色用 min-dark
     shikiConfig: {
-      themes: { light: 'github-light', dark: 'github-dark' },
+      themes: { light: 'min-light', dark: 'min-dark' },
       defaultColor: false,
     },
   },

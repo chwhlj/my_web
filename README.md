@@ -28,6 +28,16 @@ src/
 astro.config.mjs            # 站点地址、markdown 插件、代码高亮主题
 ```
 
+## 视觉
+
+主题是「水墨丹青」：宣纸底、墨色字、朱红印；楷体作题，宋体行文。
+
+- 颜色、字体、间距全部收在 `src/styles/global.css` 开头的 `:root` 里。改配色只动这一段；深色（夜墨）是同一文件里三处 `--paper / --ink / --seal` 覆盖块，别漏。
+- 背景墨团在 `src/layouts/Base.astro` 的 `.ink-field`，用 SVG 的 `feTurbulence + feDisplacementMap` 做出洇开的边缘，纯装饰、不走 JS；文章页不渲染，窄屏隐藏。
+- 字体用系统字体，不发外部请求：题头楷体（Windows `KaiTi` / macOS `Kaiti SC`），正文拉丁走 `Georgia`、中文落到宋体（`Songti SC` / `SimSun`）。
+- 代码高亮用 Shiki 的 `min-light` / `min-dark`，配色贴近纸色；换主题改 `astro.config.mjs` 的 `shikiConfig.themes`。
+- 图标（favicon）是朱红「墨」印。
+
 ## 本地开发
 
 ```bash
