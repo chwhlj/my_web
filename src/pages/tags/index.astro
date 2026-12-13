@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getAllTags } from '../../lib/content';
+
+const tags = await getAllTags();
+const total = tags.reduce((sum, t) => sum + t.total, 0);
+---
+
+<Base title="标签" description="按标签浏览全部内容">
+  <div class="page-head">
+    <h1>标签</h1>
+    <p>{tags.length} 个标签，共 {total} 次引用，按使用次数排序。</p>
+  </div>
+
+  <ul class="tag-cloud">
+    {tags.map(({ tag, total: count }) => (
+      <li>
+        <a class="tag" href={`/tags/${tag}/`}>
+          {tag}<span class="tag-count">{count}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

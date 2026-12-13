@@ -17,9 +17,9 @@ const folder = note.id.includes('/') ? note.id.split('/').slice(0, -1).join(' / 
 ---
 
 <Base title={note.data.title} description={note.data.summary} type="article">
-  <article>
+  <article data-pagefind-body>
     <header class="article-head">
-      <h1>{note.data.title}</h1>
+      <h1 data-pagefind-meta="title">{note.data.title}</h1>
       <div class="article-meta">
         <span>笔记{folder ? ` · ${folder}` : ''}</span>
         <span>更新于</span>

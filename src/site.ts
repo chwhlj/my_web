@@ -8,6 +8,7 @@ export const SITE = {
   nav: [
     { href: '/blog/', label: '博客' },
     { href: '/notes/', label: '笔记' },
+    { href: '/search/', label: '搜索' },
     { href: '/about/', label: '关于' },
   ],
 };

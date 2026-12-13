@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="搜索" description="搜索站内的博客和笔记">
+  <div class="page-head">
+    <h1>搜索</h1>
+    <p>搜标题和正文，中英文都可以。</p>
+  </div>
+
+  <form class="search-form" id="search-form" role="search">
+    <input
+      id="search-input"
+      class="search-input"
+      type="search"
+      name="q"
+      placeholder="例如：静态站、git、双链"
+      autocomplete="off"
+      spellcheck="false"
+      aria-label="搜索关键词"
+    />
+  </form>
+
+  <p class="search-status" id="search-status" aria-live="polite">输入关键词后回车。</p>
+  <ol class="search-results" id="search-results"></ol>
+</Base>
+
+<script>
+  const input = document.getElementById('search-input');
+  const form = document.getElementById('search-form');
+  const list = document.getElementById('search-results');
+  const status = document.getElementById('search-status');
+
+  const setStatus = (text) => {
+    status.textContent = text;
+  };
+
+  let pagefind = null;
+  try {
+    // 由 `npm run build` 里的 pagefind 生成到 /pagefind/ 下
+    pagefind = await import(/* @vite-ignore */ '/pagefind/pagefind.js');
+    await pagefind.init?.();
+  } catch {
+    setStatus('搜索索引还没生成：开发模式下先运行一次 npm run build，或直接用 npm run preview。');
+  }
+
+  const render = async (query) => {
+    const q = query.trim();
+    list.replaceChildren();
+    if (!pagefind) return;
+    if (!q) {
+      setStatus('输入关键词后回车。');
+      return;
+    }
+
+    setStatus('搜索中…');
+    try {
+      const search = await pagefind.search(q);
+      const items = await Promise.all(search.results.slice(0, 20).map((r) => r.data()));
+
+      if (!items.length) {
+        setStatus(`没有找到和「${q}」相关的内容。`);
+        return;
+      }
+
+      setStatus(`共 ${search.results.length} 条结果`);
+
+      for (const item of items) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = item.url;
+        a.textContent = item.meta && item.meta.title ? item.meta.title : item.url;
+
+        const p = document.createElement('p');
+        p.className = 'search-excerpt';
+        p.innerHTML = item.excerpt;
+
+        li.append(a, p);
+        list.append(li);
+      }
+    } catch {
+      setStatus('搜索出错了，刷新页面再试一次。');
+    }
+  };
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const q = input.value.trim();
+    const url = new URL(location.href);
+    if (q) url.searchParams.set('q', q);
+    else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    render(q);
+  });
+
+  let timer;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => render(input.value), 220);
+  });
+
+  const initial = new URLSearchParams(location.search).get('q') || '';
+  if (initial) {
+    input.value = initial;
+    render(initial);
+  } else {
+    input.focus();
+  }
+</script>

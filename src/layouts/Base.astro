@@ -60,13 +60,16 @@ const path = Astro.url.pathname;
         </nav>
       </header>
 
-      <main>
+      <main data-pagefind-ignore={type === 'article' ? undefined : ''}>
         <slot />
       </main>
 
       <footer class="site-footer">
         <span>© {new Date().getFullYear()} {SITE.author}</span>
-        <a href="/rss.xml">RSS</a>
+        <span class="footer-links">
+          <a href="/tags/">标签</a>
+          <a href="/rss.xml">RSS</a>
+        </span>
       </footer>
     </div>
 

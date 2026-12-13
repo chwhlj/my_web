@@ -164,6 +164,11 @@ hr {
   font-size: 0.82rem;
 }
 
+.footer-links {
+  display: flex;
+  gap: 1rem;
+}
+
 /* ---------- headings ---------- */
 h1,
 h2,
@@ -262,6 +267,70 @@ h3 {
   margin: 0;
 }
 
+/* ---------- search ---------- */
+.search-form {
+  margin: 0 0 0.75rem;
+}
+
+.search-input {
+  width: 100%;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--fg);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.9rem;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  background: var(--bg);
+}
+
+.search-status {
+  min-height: 1.4em;
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  color: var(--fg-faint);
+}
+
+.search-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.search-results li {
+  padding: 1rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.search-results li a {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.search-results li a:hover {
+  color: var(--accent);
+}
+
+.search-excerpt {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--fg-muted);
+}
+
+.search-excerpt mark {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 0 0.12em;
+  border-radius: 3px;
+}
+
 .post-list {
   list-style: none;
   margin: 0;
@@ -317,6 +386,37 @@ h3 {
 
 .tag:hover {
   color: var(--accent);
+}
+
+/* ---------- tag cloud ---------- */
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tag-cloud .tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--border);
+  background: transparent;
+}
+
+.tag-cloud .tag:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tag-count {
+  font-size: 0.72rem;
+  color: var(--fg-faint);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- notes index ---------- */

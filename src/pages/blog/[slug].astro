@@ -20,9 +20,9 @@ const { Content } = await render(post);
 ---
 
 <Base title={post.data.title} description={post.data.summary} type="article">
-  <article>
+  <article data-pagefind-body>
     <header class="article-head">
-      <h1>{post.data.title}</h1>
+      <h1 data-pagefind-meta="title">{post.data.title}</h1>
       <div class="article-meta">
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
         {post.data.tags.map((tag) => (

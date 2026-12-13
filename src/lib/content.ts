@@ -62,6 +62,26 @@ export function groupNotesByFolder(notes: Note[]) {
   return [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0], 'zh-CN'));
 }
 
+export type TagCount = { tag: string; total: number; posts: number; notes: number };
+
+/** 所有标签及使用次数，按次数降序，同次数按名称排。 */
+export async function getAllTags(): Promise<TagCount[]> {
+  const [posts, notes] = await Promise.all([getPublishedPosts(), getPublishedNotes()]);
+  const map = new Map<string, TagCount>();
+
+  const bump = (tag: string, kind: 'posts' | 'notes') => {
+    const item = map.get(tag) ?? { tag, total: 0, posts: 0, notes: 0 };
+    item.total += 1;
+    item[kind] += 1;
+    map.set(tag, item);
+  };
+
+  for (const post of posts) for (const tag of post.data.tags ?? []) bump(tag, 'posts');
+  for (const note of notes) for (const tag of note.data.tags ?? []) bump(tag, 'notes');
+
+  return [...map.values()].sort((a, b) => b.total - a.total || a.tag.localeCompare(b.tag));
+}
+
 export function formatDate(date: Date): string {
   return new Intl.DateTimeFormat('zh-CN', {
     year: 'numeric',
