@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPublishedPosts, formatDate, postUrl } from '../../lib/content';
+
+const posts = await getPublishedPosts();
+---
+
+<Base title="博客" description="按时间倒序的文章列表。">
+  <div class="page-head">
+    <h1>博客</h1>
+    <p>按时间倒序，共 {posts.length} 篇。</p>
+  </div>
+
+  <ul class="post-list">
+    {
+      posts.map((post) => (
+        <li>
+          <h3>
+            <a href={postUrl(post.id)}>{post.data.title}</a>
+          </h3>
+          <div class="meta">
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+          </div>
+          {post.data.summary && <p class="summary">{post.data.summary}</p>}
+          {post.data.tags.length > 0 && (
+            <div class="tag-row">
+              {post.data.tags.map((tag) => (
+                <a class="tag" href={`/tags/${tag}/`}>
+                  {tag}
+                </a>
+              ))}
+            </div>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</Base>

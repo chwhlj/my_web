@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { getLatest, formatDate } from '../lib/content';
+import { SITE } from '../site';
+
+const latest = await getLatest(6);
+---
+
+<Base>
+  <section class="intro">
+    <h1>你好，我是 {SITE.author}。</h1>
+    <p>写点关于技术、工具和生活的记录。这里不追热点，只留想得清楚的东西。</p>
+    <p>博客按时间排，写完基本不改；笔记按主题排，会一直改。</p>
+  </section>
+
+  <h2 class="section-title">最近更新</h2>
+  <ul class="entry-list">
+    {latest.map((item) => (
+      <li>
+        <a href={item.url}>
+          <span class="entry-kind">{item.kind === 'post' ? '文章' : '笔记'}</span>
+          <span class="entry-title">{item.title}</span>
+          <time datetime={item.date.toISOString()}>{formatDate(item.date)}</time>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

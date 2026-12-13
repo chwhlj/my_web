@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+---
+
+<Base title="关于">
+  <div class="page-head">
+    <h1>关于</h1>
+  </div>
+
+  <div class="prose">
+    <p>
+      我是 {SITE.author}。这里是我的个人站点，主要用来存放两类东西：<strong>博客</strong>——
+      写完就基本不改的、按时间排列的文章；<strong>笔记</strong>——按主题整理、会一直修改的长期记录。
+    </p>
+    <p>
+      站点用 Astro 构建，内容是纯 Markdown 文件，放在 Git 仓库里，push 之后自动上线。
+      没有数据库，没有后台，想改什么直接改文件。
+    </p>
+    <p>如果你对某篇内容有想法，欢迎通过下面的方式找我。</p>
+  </div>
+
+  <div class="about-links">
+    <a href="mailto:you@example.com">邮箱</a>
+    <a href="https://github.com/" rel="me noopener" target="_blank">GitHub</a>
+    <a href="/rss.xml">RSS 订阅</a>
+  </div>
+</Base>

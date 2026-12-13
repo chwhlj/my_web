@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import {
+  getPublishedPosts,
+  getPublishedNotes,
+  postUrl,
+  noteUrl,
+  formatDate,
+} from '../../lib/content';
+
+type Item = { kind: 'post' | 'note'; title: string; url: string; date: Date };
+
+export async function getStaticPaths() {
+  const [posts, notes] = await Promise.all([getPublishedPosts(), getPublishedNotes()]);
+  const map = new Map<string, Item[]>();
+
+  const add = (tag: string, item: Item) => {
+    const list = map.get(tag) ?? [];
+    list.push(item);
+    map.set(tag, list);
+  };
+
+  for (const post of posts) {
+    for (const tag of post.data.tags) {
+      add(tag, { kind: 'post', title: post.data.title, url: postUrl(post.id), date: post.data.date });
+    }
+  }
+  for (const note of notes) {
+    for (const tag of note.data.tags) {
+      add(tag, { kind: 'note', title: note.data.title, url: noteUrl(note.id), date: note.data.updated });
+    }
+  }
+
+  return [...map.entries()].map(([tag, items]) => ({
+    params: { tag },
+    props: { tag, items: items.sort((a, b) => b.date.valueOf() - a.date.valueOf()) },
+  }));
+}
+
+const { tag, items } = Astro.props;
+---
+
+<Base title={`标签：${tag}`} description={`带有「${tag}」标签的内容。`}>
+  <div class="page-head">
+    <h1>#{tag}</h1>
+    <p>共 {items.length} 条。</p>
+  </div>
+
+  <ul class="entry-list">
+    {
+      items.map((item) => (
+        <li>
+          <a href={item.url}>
+            <span class="entry-kind">{item.kind === 'post' ? '文章' : '笔记'}</span>
+            <span class="entry-title">{item.title}</span>
+            <time datetime={item.date.toISOString()}>{formatDate(item.date)}</time>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

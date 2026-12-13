@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPublishedPosts, postUrl, formatDate } from '../../lib/content';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      newer: posts[i - 1] ?? null,
+      older: posts[i + 1] ?? null,
+    },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={post.data.title} description={post.data.summary} type="article">
+  <article>
+    <header class="article-head">
+      <h1>{post.data.title}</h1>
+      <div class="article-meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {post.data.tags.map((tag) => (
+          <a class="tag" href={`/tags/${tag}/`}>{tag}</a>
+        ))}
+      </div>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  {(newer || older) && (
+    <nav class="article-nav">
+      <div>
+        {newer && (
+          <a href={postUrl(newer.id)}>
+            <span class="dir">较新</span>
+            {newer.data.title}
+          </a>
+        )}
+      </div>
+      <div class="next">
+        {older && (
+          <a href={postUrl(older.id)}>
+            <span class="dir">较早</span>
+            {older.data.title}
+          </a>
+        )}
+      </div>
+    </nav>
+  )}
+</Base>

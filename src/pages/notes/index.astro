@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPublishedNotes, groupNotesByFolder, noteUrl, formatDate } from '../../lib/content';
+
+const notes = await getPublishedNotes();
+const groups = groupNotesByFolder(notes);
+---
+
+<Base title="笔记" description="按主题整理的长期笔记。">
+  <div class="page-head">
+    <h1>笔记</h1>
+    <p>按主题整理，会持续修改。共 {notes.length} 篇。</p>
+  </div>
+
+  {
+    groups.map(([folder, items]) => (
+      <section class="note-group">
+        <h2>{folder}</h2>
+        <ul class="note-links">
+          {items.map((note) => (
+            <li>
+              <a href={noteUrl(note.id)}>{note.data.title}</a>
+              <time datetime={note.data.updated.toISOString()}>{formatDate(note.data.updated)}</time>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>
